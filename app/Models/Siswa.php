@@ -9,6 +9,7 @@ class Siswa extends Model
 {
     use HasFactory;
 
+    protected $primaryKey = 'id_siswa';
     protected $guarded = [];
     public function kelas()
     {

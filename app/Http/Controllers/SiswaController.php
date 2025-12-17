@@ -11,10 +11,27 @@ class SiswaController extends Controller
     // READ
     public function read()
     {
-        // with('kelas') gunanya untuk menampilkan detail kelasnya (bukan cuma ID)
-        // Pastikan di Model Siswa sudah ada fungsi public function kelas()
+
         $data = Siswa::with('kelas')->get(); 
         return response()->json($data, 200);
+
+    }
+
+    public function show($id)
+    {
+
+        $siswa = Siswa::with('kelas')->find($id);
+
+        if (!$siswa) {
+            return response()->json([
+                'message' => 'Data tidak ditemukan'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Detail data siswa',
+            'data' => $siswa
+        ], 200);
     }
 
     // CREATE
@@ -24,7 +41,6 @@ class SiswaController extends Controller
             'nama' => 'required',
             'nis' => 'required|unique:siswas,nis',
             'alamat' => 'nullable',
-            // Pastikan id_kelas ada di tabel kelas kolom id_kelas
             'id_kelas' => 'required|exists:kelas,id_kelas', 
         ]);
 
@@ -39,16 +55,15 @@ class SiswaController extends Controller
     // UPDATE
     public function update(Request $request, $id)
     {
-        $siswa = Siswa::find($id); // Mencari berdasarkan id_siswa
+        $siswa = Siswa::find($id);
 
         if (!$siswa) {
             return response()->json(['message' => 'Data tidak ditemukan'], 404);
         }
 
-        // Validasi jika user ingin mengubah kelas juga
         $request->validate([
             'id_kelas' => 'exists:kelas,id_kelas',
-            'nis' => 'unique:siswas,nis,'.$siswa->id_siswa.',id_siswa' // Pengecualian unique untuk diri sendiri
+            'nis' => 'unique:siswas,nis,'.$siswa->id_siswa.',id_siswa'
         ]);
 
         $siswa->update($request->all());

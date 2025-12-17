@@ -7,10 +7,28 @@ use Illuminate\Http\Request;
 
 class KelasController extends Controller
 {
-public function read()
+    public function read()
     {
         $data = Kelas::all();
         return response()->json($data, 200);
+    }
+
+    public function show($id)
+    {
+
+        $kelas = Kelas::find($id);
+
+        // Cek kalau datanya gak ada
+        if (!$kelas) {
+            return response()->json([
+                'message' => 'Data tidak ditemukan'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Detail data kelas',
+            'data' => $kelas
+        ], 200);
     }
 
     // CREATE

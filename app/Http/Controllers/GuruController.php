@@ -14,13 +14,30 @@ class GuruController extends Controller
         return response()->json($data, 200);
     }
 
+    public function show($id)
+    {
+
+        $guru = Guru::find($id);
+
+        if (!$guru) {
+            return response()->json([
+                'message' => 'Data tidak ditemukan'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Detail data guru',
+            'data' => $guru
+        ], 200);
+    }
+
     // CREATE
     public function create(Request $request)
     {
         $request->validate([
             'nama' => 'required',
             'nip' => 'required|unique:gurus,nip',
-            'mapel' => 'required',
+            'mata_pelajaran' => 'required',
         ]);
 
         $guru = Guru::create($request->all());
@@ -34,7 +51,7 @@ class GuruController extends Controller
     // UPDATE
     public function update(Request $request, $id)
     {
-        $guru = Guru::find($id); // Mencari berdasarkan id_guru
+        $guru = Guru::find($id);
 
         if (!$guru) {
             return response()->json(['message' => 'Data tidak ditemukan'], 404);
