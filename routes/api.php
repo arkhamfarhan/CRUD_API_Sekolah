@@ -22,7 +22,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // GURU
     Route::get('/guru/read', [GuruController::class, 'read']);
-    Route::get('/guru/read/{id}', [SiswaController::class, 'show']);
+    Route::get('/guru/read/{id}', [GuruController::class, 'show']);
     Route::post('/guru/create', [GuruController::class, 'create']);
     Route::put('/guru/update/{id}', [GuruController::class, 'update']);
     Route::delete('/guru/delete/{id}', [GuruController::class, 'delete']);
